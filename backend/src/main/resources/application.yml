@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: so-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none   # Flyway owns the schema
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+so:
+  jwt:
+    # Override with a long random value in every real environment (env var SO_JWT_SECRET).
+    secret: ${SO_JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me-0123456789}
+    access-ttl-minutes: 60
+  cors:
+    allowed-origins: ${SO_CORS_ORIGINS:http://localhost:5173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

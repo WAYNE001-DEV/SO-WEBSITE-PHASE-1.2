@@ -1,0 +1,26 @@
+# Full stack with PostgreSQL. Run from the so-platform folder:
+#   docker compose -f infra/docker/docker-compose.yml up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: so
+      POSTGRES_USER: so
+      POSTGRES_PASSWORD: dev-password-change-me
+    volumes: [pgdata:/var/lib/postgresql/data]
+  backend:
+    build: { context: ../.., dockerfile: infra/docker/backend.Dockerfile }
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SO_DB_URL: jdbc:postgresql://db:5432/so
+      SO_DB_USER: so
+      SO_DB_PASSWORD: dev-password-change-me
+      SO_JWT_SECRET: dev-only-secret-change-me-dev-only-secret-change-me-0123456789
+      SO_CORS_ORIGINS: http://localhost:8081
+    depends_on: [db]
+  frontend:
+    build: { context: ../.., dockerfile: infra/docker/frontend.Dockerfile }
+    ports: ["8081:80"]
+    depends_on: [backend]
+volumes:
+  pgdata:

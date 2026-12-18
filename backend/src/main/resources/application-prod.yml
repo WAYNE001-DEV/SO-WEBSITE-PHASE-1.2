@@ -1,0 +1,6 @@
+# Production-style profile: PostgreSQL. All values come from environment variables.
+spring:
+  datasource:
+    url: ${SO_DB_URL:jdbc:postgresql://localhost:5432/so}
+    username: ${SO_DB_USER:so}
+    password: ${SO_DB_PASSWORD:}
